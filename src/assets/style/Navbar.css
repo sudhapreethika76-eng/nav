@@ -1,0 +1,105 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #7295e8;
+}
+
+/* NAVIGATION BOX */
+.navigation {
+  position: relative;
+  width: calc(5 * var(--item-width));
+  height: var(--item-height);
+  background: #63a2c0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* MENU */
+.navigation ul {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  position: relative;
+}
+
+.navigation ul li {
+  list-style: none;
+  width: var(--item-width);
+  height: var(--item-height);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.navigation ul li a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-decoration: none;
+}
+
+/* ICON */
+.navigation ul li a svg {
+  font-size: 1.5rem;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.navigation ul li.active a svg {
+  color: #63a2c0;
+  transform: scale(1.15);
+}
+
+/* ✅ PERFECT CENTERED INDICATOR */
+.indicator {
+  position: absolute;
+  top: calc((var(--item-height) - var(--indicator-size)) / 2);
+  left: calc((var(--item-width) - var(--indicator-size)) / 2);
+  width: var(--indicator-size);
+  height: var(--indicator-size);
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s ease;
+  z-index: 1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateX(calc(var(--active-index) * var(--item-width)));
+}
+
+/* INNER CURVE GLOW */
+.indicator::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--indicator-size) * 0.17); /* Scale dynamically based on indicator size */
+  background: #63a2c0;
+  border-radius: 30%;
+  opacity: 0.15;
+}
+
+
+:root {
+  --item-width: 70px;
+  --item-height: 70px;
+  --indicator-size: 54px; /* Reduced from 70px for a cleaner look */
+}
+
+@media (max-width: 480px) {
+  :root {
+    --item-width: 60px;
+    --item-height: 60px;
+    --indicator-size: 46px; /* Scaled down for mobile */
+  }
+}
